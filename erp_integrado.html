@@ -996,18 +996,33 @@
     });
   });
 
+  function normalizarModeloERP(nombreModelo = '') {
+    const texto = nombreModelo.toLowerCase();
+    if (texto.includes('office') || texto.includes('60l')) return 'Smart Bin IA Office';
+    if (texto.includes('enterprise') || texto.includes('120l')) return 'Smart Bin IA Enterprise';
+    if (texto.includes('industrial') || texto.includes('360l')) return 'Smart Bin IA Industrial';
+    return nombreModelo.trim();
+  }
+
   function renderizarPedidosCRM() {
-    const pedidos = JSON.parse(localStorage.getItem(KEY_PEDIDOS) || '[]');
+    const pedidosModal = JSON.parse(localStorage.getItem(KEY_PEDIDOS) || '[]');
+    const pedidosCheckout = JSON.parse(localStorage.getItem('ecosphere_crm_ventas') || '[]');
+
+    const pedidos = [...pedidosModal, ...pedidosCheckout].map(item => ({
+      id: item.id || ('CL-' + Math.floor(1000 + Math.random() * 9000)),
+      cliente: item.cliente || 'Cliente Corporativo',
+      direccion: item.direccion || 'Dirección por confirmar',
+      modelo: normalizarModeloERP(item.modelo),
+      cantidad: parseInt(item.cantidad, 10) || 1
+    }));
+
     if (pedidos.length === 0) return;
 
-    // Contenedor de lista de clientes CRM
     const listaClientes = document.getElementById('lista-clientes-crm');
     if (!listaClientes) return;
 
-    // Limpiar tarjetas dinámicas previas para no duplicar al recargar
     listaClientes.querySelectorAll('.tarjeta-dinamica-crm').forEach(el => el.remove());
 
-    // Descuentos acumulados por modelo para reflejar integración en tabla ERP
     const descuentosPorModelo = {};
 
     pedidos.forEach(p => {
@@ -1043,14 +1058,18 @@
       listaClientes.prepend(card);
     });
 
-    // Actualizar stock visualmente en la Tabla 1 del ERP
     const tablas = document.querySelectorAll('table');
     if (tablas.length > 0) {
       const filasModelos = tablas[0].querySelectorAll('tbody tr');
-      const stockBase = { 'Smart Bin IA Office': 64, 'Smart Bin IA Enterprise': 18, 'Smart Bin IA Industrial': 56 };
+      const stockBase = {
+        'Smart Bin IA Office': 64,
+        'Smart Bin IA Enterprise': 18,
+        'Smart Bin IA Industrial': 56
+      };
+
       filasModelos.forEach(fila => {
-        const nombreModelo = fila.querySelector('td:first-child span:first-child')?.textContent.trim();
-        if (nombreModelo && stockBase[nombreModelo] !== undefined) {
+        const nombreModelo = normalizarModeloERP(fila.querySelector('td:first-child span:first-child')?.textContent || '');
+        if (stockBase[nombreModelo] !== undefined) {
           const descontado = descuentosPorModelo[nombreModelo] || 0;
           const nuevoStock = Math.max(0, stockBase[nombreModelo] - descontado);
           const celdaStock = fila.querySelector('td:nth-child(2) span:first-child');
