@@ -850,5 +850,253 @@
 </section>
 </div></main></div>
 
+<!-- MODALES INTERACTIVOS Y LÓGICA DE INTEGRACIÓN CRM + ERP -->
+<div id="modal-venta-crm" class="fixed inset-0 bg-on-surface/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-space-lg flex flex-col gap-space-md">
+    <div class="flex items-center justify-between">
+      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Registrar Nueva Venta / Pedido</h3>
+      <button type="button" onclick="cerrarModales()" class="text-outline hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="form-venta-crm" class="flex flex-col gap-space-sm">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Empresa / Cliente Corporativo</label>
+        <input id="crm-cliente-nombre" type="text" required placeholder="Ej. Corporativo Reforma S.A." class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Dirección de Entrega Verificada</label>
+        <input id="crm-cliente-dir" type="text" required placeholder="Ej. Av. Paseo de la Reforma 505, CDMX" class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div class="grid grid-cols-2 gap-space-sm">
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Modelo Smart Bin IA</label>
+          <select id="crm-cliente-modelo" class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="Smart Bin IA Office">Smart Bin IA Office (60L)</option>
+            <option value="Smart Bin IA Enterprise">Smart Bin IA Enterprise (120L)</option>
+            <option value="Smart Bin IA Industrial">Smart Bin IA Industrial (360L)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Cantidad</label>
+          <input id="crm-cliente-cant" type="number" min="1" max="50" value="4" required class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-space-sm mt-space-sm">
+        <button type="button" onclick="cerrarModales()" class="px-space-md py-2 rounded bg-surface-container-high text-on-surface font-label-md text-label-md">Cancelar</button>
+        <button type="submit" class="px-space-md py-2 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold">Guardar Pedido y Descontar Stock</button>
+      </div>
+    </form>
+  </div>
+</div>
 
+<div id="modal-orden-erp" class="fixed inset-0 bg-on-surface/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-md w-full p-space-lg flex flex-col gap-space-md">
+    <div class="flex items-center justify-between">
+      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Emitir Orden de Compra (ERP)</h3>
+      <button type="button" onclick="cerrarModales()" class="text-outline hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="form-orden-erp" class="flex flex-col gap-space-sm">
+      <div>
+        <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Ítem o Modelo a Reabastecer</label>
+        <select id="erp-orden-item" class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="Smart Bin IA Enterprise">Smart Bin IA Enterprise (SKU: SB-ENT-120)</option>
+          <option value="Smart Bin IA Office">Smart Bin IA Office (SKU: SB-OFF-60)</option>
+          <option value="Smart Bin IA Industrial">Smart Bin IA Industrial (SKU: SB-IND-360)</option>
+          <option value="Servomotores de Compuerta 25Nm">Servomotores de Compuerta 25Nm</option>
+          <option value="Batería LiFePO4 24V 40Ah">Batería LiFePO4 24V 40Ah</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-space-sm">
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Cantidad</label>
+          <input id="erp-orden-cant" type="number" min="1" max="500" value="20" required class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface-variant mb-1">Proveedor</label>
+          <select id="erp-orden-prov" class="w-full h-10 px-space-sm rounded-lg bg-surface-container-low text-on-surface border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="Ecosphere Advanced Hardware Lab">Ecosphere Hardware Lab</option>
+            <option value="Precision Mechatronics GmbH">Precision Mechatronics</option>
+            <option value="VoltCycle Energy Corp">VoltCycle Energy Corp</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-space-sm mt-space-sm">
+        <button type="button" onclick="cerrarModales()" class="px-space-md py-2 rounded bg-surface-container-high text-on-surface font-label-md text-label-md">Cancelar</button>
+        <button type="submit" class="px-space-md py-2 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold">Confirmar Orden</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const KEY_PEDIDOS = 'ecosphere_crm_pedidos_v1';
+  const KEY_ORDENES = 'ecosphere_erp_ordenes_v1';
+
+  function cerrarModales() {
+    document.getElementById('modal-venta-crm').classList.add('hidden');
+    document.getElementById('modal-orden-erp').classList.add('hidden');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Vincular botones existentes por su texto
+    document.querySelectorAll('button').forEach(btn => {
+      const texto = btn.textContent.trim();
+      if (texto.includes('Registrar Nueva Venta')) {
+        btn.addEventListener('click', () => document.getElementById('modal-venta-crm').classList.remove('hidden'));
+      }
+      if (texto.includes('Nueva Orden de Compra') || texto === 'Reordenar') {
+        btn.addEventListener('click', () => document.getElementById('modal-orden-erp').classList.remove('hidden'));
+      }
+      if (texto.includes('Consultar Demanda CRM')) {
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+    });
+
+    // 2. Cargar datos guardados en localStorage
+    renderizarPedidosCRM();
+    renderizarOrdenesERP();
+
+    // 3. Guardar nueva venta CRM y descontar stock en ERP
+    document.getElementById('form-venta-crm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nuevoPedido = {
+        id: 'CL-' + Math.floor(1000 + Math.random() * 9000),
+        cliente: document.getElementById('crm-cliente-nombre').value,
+        direccion: document.getElementById('crm-cliente-dir').value,
+        modelo: document.getElementById('crm-cliente-modelo').value,
+        cantidad: parseInt(document.getElementById('crm-cliente-cant').value, 10)
+      };
+
+      const pedidos = JSON.parse(localStorage.getItem(KEY_PEDIDOS) || '[]');
+      pedidos.unshift(nuevoPedido);
+      localStorage.setItem(KEY_PEDIDOS, JSON.stringify(pedidos));
+
+      e.target.reset();
+      cerrarModales();
+      renderizarPedidosCRM();
+    });
+
+    // 4. Guardar nueva orden de compra ERP
+    document.getElementById('form-orden-erp').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nuevaOrden = {
+        codigo: 'PO-2026-' + Math.floor(1000 + Math.random() * 9000),
+        item: document.getElementById('erp-orden-item').value,
+        cantidad: parseInt(document.getElementById('erp-orden-cant').value, 10),
+        proveedor: document.getElementById('erp-orden-prov').value,
+        fecha: 'Hoy'
+      };
+
+      const ordenes = JSON.parse(localStorage.getItem(KEY_ORDENES) || '[]');
+      ordenes.unshift(nuevaOrden);
+      localStorage.setItem(KEY_ORDENES, JSON.stringify(ordenes));
+
+      e.target.reset();
+      cerrarModales();
+      renderizarOrdenesERP();
+    });
+  });
+
+  function renderizarPedidosCRM() {
+    const pedidos = JSON.parse(localStorage.getItem(KEY_PEDIDOS) || '[]');
+    if (pedidos.length === 0) return;
+
+    // Contenedor de lista de clientes CRM
+    const listaClientes = document.querySelector('.lg\\:col-span-8 .flex.flex-col.gap-space-sm');
+    if (!listaClientes) return;
+
+    // Limpiar tarjetas dinámicas previas para no duplicar al recargar
+    listaClientes.querySelectorAll('.tarjeta-dinamica-crm').forEach(el => el.remove());
+
+    // Descuentos acumulados por modelo para reflejar integración en tabla ERP
+    const descuentosPorModelo = {};
+
+    pedidos.forEach(p => {
+      descuentosPorModelo[p.modelo] = (descuentosPorModelo[p.modelo] || 0) + p.cantidad;
+
+      const card = document.createElement('article');
+      card.className = 'tarjeta-dinamica-crm p-space-md rounded-xl bg-surface-container-lowest shadow-sm ring-1 ring-primary/40 flex flex-col gap-space-sm';
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-space-xs">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-space-xs flex-wrap">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">${p.cliente}</h3>
+              <span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Pedido Sincronizado ERP</span>
+            </div>
+          </div>
+          <span class="px-space-xs py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold uppercase">Nuevo Pedido</span>
+        </div>
+        <div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+          <div class="flex items-center gap-space-xs text-on-surface font-body-sm text-body-sm">
+            <span class="material-symbols-outlined text-primary text-lg">location_on</span>
+            <span class="font-medium">${p.direccion}</span>
+          </div>
+          <div class="flex items-center gap-space-xs font-label-md text-label-md text-primary bg-surface-container-lowest px-space-sm py-1 rounded">
+            <span class="material-symbols-outlined text-base">inventory_2</span>
+            <span class="font-semibold">${p.cantidad} ${p.modelo}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-space-xs">
+          <span class="text-primary font-medium">✓ Stock descontado automáticamente en almacén ERP</span>
+          <span class="font-mono text-outline">ID: ${p.id}</span>
+        </div>
+      `;
+      listaClientes.prepend(card);
+    });
+
+    // Actualizar stock visualmente en la Tabla 1 del ERP
+    const tablas = document.querySelectorAll('table');
+    if (tablas.length > 0) {
+      const filasModelos = tablas[0].querySelectorAll('tbody tr');
+      const stockBase = { 'Smart Bin IA Office': 64, 'Smart Bin IA Enterprise': 18, 'Smart Bin IA Industrial': 56 };
+      filasModelos.forEach(fila => {
+        const nombreModelo = fila.querySelector('td:first-child span:first-child')?.textContent.trim();
+        if (nombreModelo && stockBase[nombreModelo] !== undefined) {
+          const descontado = descuentosPorModelo[nombreModelo] || 0;
+          const nuevoStock = Math.max(0, stockBase[nombreModelo] - descontado);
+          const celdaStock = fila.querySelector('td:nth-child(2) span:first-child');
+          if (celdaStock) {
+            celdaStock.textContent = nombreModelo === 'Smart Bin IA Office' ? `${nuevoStock} unidades` : `${nuevoStock}`;
+          }
+        }
+      });
+    }
+  }
+
+  function renderizarOrdenesERP() {
+    const ordenes = JSON.parse(localStorage.getItem(KEY_ORDENES) || '[]');
+    if (ordenes.length === 0) return;
+
+    const tablas = document.querySelectorAll('table');
+    if (tablas.length < 3) return;
+    const tbodyOrdenes = tablas[2].querySelector('tbody');
+
+    tbodyOrdenes.querySelectorAll('.fila-dinamica-erp').forEach(el => el.remove());
+
+    ordenes.forEach(o => {
+      const tr = document.createElement('tr');
+      tr.className = 'fila-dinamica-erp hover:bg-surface-container-low transition-colors bg-primary-fixed/10';
+      tr.innerHTML = `
+        <td class="py-space-md px-space-md font-mono font-bold text-primary">${o.codigo}</td>
+        <td class="py-space-md px-space-md font-medium text-on-surface">${o.item}</td>
+        <td class="py-space-md px-space-md font-semibold text-on-surface">${o.cantidad} unidades</td>
+        <td class="py-space-md px-space-md">
+          <div class="flex flex-col">
+            <span class="font-semibold text-on-surface">${o.proveedor}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">${o.fecha}</span>
+          </div>
+        </td>
+        <td class="py-space-md px-space-md">
+          <span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            <span>Orden Emitida</span>
+          </span>
+        </td>
+        <td class="py-space-md px-space-md text-right">
+          <span class="font-label-md text-label-md text-primary font-semibold">Sincronizada</span>
+        </td>
+      `;
+      tbodyOrdenes.prepend(tr);
+    });
+  }
+</script>
 </body></html>
